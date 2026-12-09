@@ -10,17 +10,32 @@ android {
         applicationId 'sk.nvrtv.viewer'
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
         ndk {
             // Android TV boxy a televízory používajú ARM
             abiFilters 'armeabi-v7a', 'arm64-v8a'
         }
     }
 
+    def ksFile = System.getenv('KEYSTORE_FILE')
+    def ksPass = System.getenv('KEYSTORE_PASSWORD')
+
+    signingConfigs {
+        release {
+            if (ksFile && ksPass) {
+                storeFile file(ksFile)
+                storePassword ksPass
+                keyAlias 'nvrtv'
+                keyPassword ksPass
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig (ksFile && ksPass) ? signingConfigs.release : signingConfigs.debug
         }
     }
 
