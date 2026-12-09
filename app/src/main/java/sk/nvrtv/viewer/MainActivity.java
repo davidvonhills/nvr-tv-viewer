@@ -254,7 +254,7 @@ public class MainActivity extends Activity {
     private StateListDrawable focusBorder() {
         GradientDrawable border = new GradientDrawable();
         border.setColor(Color.TRANSPARENT);
-        border.setStroke(dp(5), Color.parseColor("#FFC107"));
+        border.setStroke(dp(6), Color.parseColor("#0055FF"));
         StateListDrawable s = new StateListDrawable();
         s.addState(new int[]{android.R.attr.state_focused}, border);
         s.addState(new int[]{}, new ColorDrawable(Color.TRANSPARENT));
