@@ -69,6 +69,13 @@ public class SettingsActivity extends Activity {
         buttons.addView(cancel);
         col.addView(buttons);
 
+        TextView about = text("NVR Viewer " + appVersion() + "  ·  © 2026 David Martinko  ·  licencia GPL-3.0\n"
+                + "Zdrojový kód: github.com/davidvonhills/nvr-tv-viewer\n"
+                + "Používa LibVLC © VideoLAN (licencia LGPL 2.1, zdrojový kód: code.videolan.org/videolan/vlc) "
+                + "a knižnice AndroidX (Apache 2.0).", 12, false);
+        about.setPadding(0, dp(8), 0, dp(24));
+        col.addView(about);
+
         setContentView(scroll);
         mains[0].requestFocus();
     }
@@ -176,6 +183,14 @@ public class SettingsActivity extends Activity {
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         if (bold) t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);
         return t;
+    }
+
+    private String appVersion() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     private int dp(int v) {
