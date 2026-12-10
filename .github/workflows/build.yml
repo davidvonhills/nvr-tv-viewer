@@ -3,6 +3,10 @@ name: Build APK
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+      - 'licenses/**'
   workflow_dispatch:
 
 permissions:
@@ -38,6 +42,9 @@ jobs:
           gradle assembleRelease --stacktrace
           cp app/build/outputs/apk/release/app-release.apk NVR-TV-Viewer.apk
 
+      - name: Read version
+        run: echo "VERSION=$(grep -oP "versionName '\\K[^']+" app/build.gradle)" >> "$GITHUB_ENV"
+
       - uses: actions/upload-artifact@v4
         with:
           name: NVR-TV-Viewer
@@ -46,6 +53,10 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number }}
-          name: NVR TV Viewer (build ${{ github.run_number }})
+          tag_name: v${{ env.VERSION }}
+          name: NVR Viewer ${{ env.VERSION }}
+          body: |
+            Android TV app showing 4 RTSP cameras in a 2×2 grid.
+            Download `NVR-TV-Viewer.apk` below and install it on your TV – see the [README](https://github.com/${{ github.repository }}#installing-on-a-tv).
           files: NVR-TV-Viewer.apk
+          overwrite_files: true
