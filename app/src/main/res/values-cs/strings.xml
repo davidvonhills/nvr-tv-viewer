@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="status_not_set">Nenastaveno</string>
+    <string name="status_connecting">Připojuji…</string>
+    <string name="status_connect_failed">Nepodařilo se připojit, zkouším znovu…</string>
+    <string name="status_reconnecting">Spojení přerušeno, zkouším znovu…</string>
+    <string name="camera_n">Kamera %1$d</string>
+    <string name="hint_hold_ok">Podrž OK = nastavení streamů</string>
+    <string name="camera_no_stream">Kamera %1$d nemá nastavený stream</string>
+    <string name="settings_title">Nastavení streamů</string>
+    <string name="settings_help">Příklad Reolink NVR:  rtsp://admin:heslo@192.168.1.50:554/Preview_01_main  (pro kameru 2 Preview_02_…). Sub = nižší rozlišení pro mřížku, main = plné rozlišení po stisknutí OK.</string>
+    <string name="hint_main">Main stream (plné rozlišení)</string>
+    <string name="hint_sub">Sub stream (mřížka)</string>
+    <string name="save">Uložit</string>
+    <string name="cancel">Zrušit</string>
+    <string name="saved">Uloženo</string>
+    <string name="about">NVR Viewer %1$s  ·  © 2026 David Martinko  ·  licence GPL-3.0\nZdrojový kód: github.com/davidvonhills/nvr-tv-viewer\nPoužívá LibVLC © VideoLAN (licence LGPL 2.1, zdrojový kód: code.videolan.org/videolan/vlc) a knihovny AndroidX (Apache 2.0).</string>
+</resources>

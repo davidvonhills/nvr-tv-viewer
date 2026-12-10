@@ -39,7 +39,7 @@ public class CamPlayer {
 
     private final Runnable watchdog = () -> {
         if (running && !playing) {
-            setStatus("Nepodarilo sa pripojiť, skúšam znova…");
+            setStatus(R.string.status_connect_failed);
             restart.run();
         }
     };
@@ -53,7 +53,7 @@ public class CamPlayer {
     public void start(String url, boolean audio) {
         stop();
         if (url == null || url.isEmpty()) {
-            setStatus("Nenastavené");
+            setStatus(R.string.status_not_set);
             return;
         }
         this.url = url;
@@ -70,7 +70,7 @@ public class CamPlayer {
 
     private void open() {
         playing = false;
-        setStatus("Pripájam…");
+        setStatus(R.string.status_connecting);
 
         player = new MediaPlayer(vlc);
         player.attachViews(layout, null, false, false);
@@ -86,7 +86,7 @@ public class CamPlayer {
                 case MediaPlayer.Event.EndReached:
                     playing = false;
                     if (running) {
-                        setStatus("Spojenie prerušené, skúšam znova…");
+                        setStatus(R.string.status_reconnecting);
                         handler.removeCallbacks(restart);
                         handler.postDelayed(restart, RETRY_MS);
                     }
@@ -124,9 +124,9 @@ public class CamPlayer {
         playing = false;
     }
 
-    private void setStatus(String text) {
+    private void setStatus(int textRes) {
         if (status == null) return;
-        status.setText(text);
+        status.setText(textRes);
         status.setVisibility(View.VISIBLE);
     }
 

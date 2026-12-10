@@ -66,7 +66,7 @@ public class MainActivity extends Activity {
             cell.addView(video, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-            TextView name = label("Kamera " + (i + 1), 14);
+            TextView name = label(getString(R.string.camera_n, i + 1), 14);
             FrameLayout.LayoutParams nlp = new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                     Gravity.TOP | Gravity.START);
@@ -121,7 +121,7 @@ public class MainActivity extends Activity {
             if (Config.isEmpty(this)) {
                 openSettings();
             } else {
-                Toast.makeText(this, "Podrž OK = nastavenia streamov", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, getString(R.string.hint_hold_ok), Toast.LENGTH_LONG).show();
             }
         }
     }
@@ -173,7 +173,7 @@ public class MainActivity extends Activity {
         stopGrid();
         grid.setVisibility(View.GONE);
         fullView.setVisibility(View.VISIBLE);
-        fullLabel.setText("Kamera " + (fullChannel + 1));
+        fullLabel.setText(getString(R.string.camera_n, fullChannel + 1));
         final int ch = fullChannel;
         fullView.post(() -> {
             if (fullChannel != ch) return;
@@ -183,7 +183,7 @@ public class MainActivity extends Activity {
 
     private void openFull(int ch) {
         if (Config.fullUrl(this, ch).isEmpty()) {
-            Toast.makeText(this, "Kamera " + (ch + 1) + " nemá nastavený stream", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.camera_no_stream, ch + 1), Toast.LENGTH_SHORT).show();
             return;
         }
         fullChannel = ch;

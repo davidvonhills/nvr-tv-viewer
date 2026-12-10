@@ -39,18 +39,16 @@ public class SettingsActivity extends Activity {
         col.setPadding(dp(48), dp(24), dp(48), dp(24));
         scroll.addView(col);
 
-        col.addView(text("Nastavenie streamov", 24, true));
-        col.addView(text("Príklad Reolink NVR:  rtsp://admin:heslo@192.168.1.50:554/Preview_01_main  "
-                + "(pre kameru 2 Preview_02_…). Sub = menšie rozlíšenie pre mriežku, "
-                + "main = plné rozlíšenie po stlačení OK.", 14, false));
+        col.addView(text(getString(R.string.settings_title), 24, true));
+        col.addView(text(getString(R.string.settings_help), 14, false));
 
         for (int i = 0; i < Config.CHANNELS; i++) {
-            TextView title = text("Kamera " + (i + 1), 18, true);
+            TextView title = text(getString(R.string.camera_n, i + 1), 18, true);
             title.setPadding(0, dp(18), 0, dp(4));
             col.addView(title);
 
-            mains[i] = field("Main stream (plné rozlíšenie)", Config.main(this, i));
-            subs[i] = field("Sub stream (mriežka)", Config.sub(this, i));
+            mains[i] = field(getString(R.string.hint_main), Config.main(this, i));
+            subs[i] = field(getString(R.string.hint_sub), Config.sub(this, i));
             col.addView(row("Main", mains[i]));
             col.addView(row("Sub", subs[i]));
             link(mains[i], subs[i]);
@@ -60,19 +58,16 @@ public class SettingsActivity extends Activity {
         buttons.setOrientation(LinearLayout.HORIZONTAL);
         buttons.setPadding(0, dp(24), 0, dp(24));
         Button save = new Button(this);
-        save.setText("Uložiť");
+        save.setText(R.string.save);
         save.setOnClickListener(v -> save());
         Button cancel = new Button(this);
-        cancel.setText("Zrušiť");
+        cancel.setText(R.string.cancel);
         cancel.setOnClickListener(v -> finish());
         buttons.addView(save);
         buttons.addView(cancel);
         col.addView(buttons);
 
-        TextView about = text("NVR Viewer " + appVersion() + "  ·  © 2026 David Martinko  ·  licencia GPL-3.0\n"
-                + "Zdrojový kód: github.com/davidvonhills/nvr-tv-viewer\n"
-                + "Používa LibVLC © VideoLAN (licencia LGPL 2.1, zdrojový kód: code.videolan.org/videolan/vlc) "
-                + "a knižnice AndroidX (Apache 2.0).", 12, false);
+        TextView about = text(getString(R.string.about, appVersion()), 12, false);
         about.setPadding(0, dp(8), 0, dp(24));
         col.addView(about);
 
@@ -88,7 +83,7 @@ public class SettingsActivity extends Activity {
             s[i] = subs[i].getText().toString();
         }
         Config.save(this, m, s);
-        Toast.makeText(this, "Uložené", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.saved), Toast.LENGTH_SHORT).show();
         finish();
     }
 
