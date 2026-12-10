@@ -5,6 +5,10 @@
 Jednoduchá aplikácia pre Android TV, ktorá zobrazí **4 IP kamery v mriežke 2×2**.
 Funguje s akýmkoľvek RTSP streamom: Reolink NVR, Hikvision, Dahua, samostatné IP kamery a podobne.
 
+Jazyk sa prispôsobí nastaveniu televízora: slovenčina, čeština, angličtina, nemčina, poľština, maďarčina, francúzština, španielčina, taliančina (inak angličtina).
+
+> **English:** Simple Android TV app showing 4 RTSP cameras in a 2×2 grid (sub streams). Arrows select a camera, **OK** opens it full screen (main stream), **OK/Back** returns, **hold OK** opens settings. The UI follows the TV language (EN, SK, CS, DE, PL, HU, FR, ES, IT). Download the APK from [Releases](../../releases/latest).
+
 ## Stiahnutie
 
 👉 **[Najnovšie APK v sekcii Releases](../../releases/latest)** – súbor `NVR-TV-Viewer.apk`
